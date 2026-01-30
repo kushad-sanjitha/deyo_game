@@ -1,0 +1,50 @@
+services:
+  # Main application service
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: deyo_app
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+        reservations:
+          memory: 256M
+          cpus: '0.25'
+    expose:
+      - "8000"
+    environment:
+      - NODE_ENV=production
+      - PORT=8000
+      - DOMAIN=app.koreankey.com
+    env_file:
+      - .env.production
+    volumes:
+      - ./uploads:/app/uploads:rw
+      - ./logs:/app/logs:rw
+      - ./firebase:/app/firebase:ro
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+        tag: "deyo-app"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.http.routers.deyoapp.rule=Host(`app.koreankey.com`)'
+      - 'traefik.http.routers.deyoapp.entrypoints=web'
+      - 'traefik.http.services.deyoapp.loadbalancer.server.port=8000'
+
+networks:
+  default:
+    name: traefik
+    external: true

@@ -1,0 +1,74 @@
+# Deploy to Production Server
+
+name: Deploy to Production Server
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.ACTION_TOKEN }}
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Run tests
+        run: npm run test || true
+      
+      - name: Build application
+        run: npm run build
+        env:
+          VITE_BASE_URL: ${{ secrets.VITE_BASE_URL }}
+      
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/github-action
+          chmod 400 ~/.ssh/github-action
+          echo -e "Host kogo-server\n\tUser ${{ secrets.USER }}\n\tHostname ${{ secrets.HOST_NAME }}\n\tIdentityFile ~/.ssh/github-action\n\tStrictHostKeyChecking No" >> ~/.ssh/config
+      
+      - name: Backup current deployment
+        run: |
+          ssh kogo-server "cd ${{ secrets.PROD_PATH }}; tar -czf backup-$(date +%Y%m%d-%H%M%S).tar.gz * 2>/dev/null || true"
+      
+      - name: Send files
+        run: |
+          rsync -avz --delete \
+            --exclude '.git' \
+            --exclude 'node_modules' \
+            --exclude 'src' \
+            --exclude '.github' \
+            dist package.json docker-compose.yml Dockerfile nginx.conf \
+            kogo-server:${{ secrets.PROD_PATH }}/
+      
+      - name: Deploy with Docker
+        run: |
+          ssh kogo-server "cd ${{ secrets.PROD_PATH }}; 
+          docker compose down --remove-orphans || true;
+          docker compose up -d --build;
+          docker system prune -f || true"
+      
+      - name: Health check
+        run: |
+          sleep 30
+          ssh kogo-server "
+          echo 'Checking container status...';
+          docker ps | grep deyo_admin;
+          echo 'Testing internal health endpoint...';
+          docker exec deyo_admin curl -f http://localhost/health || echo 'Health endpoint not available, checking root...';
+          docker exec deyo_admin curl -f http://localhost/ || echo 'Internal check failed, testing external...';
+          echo 'Testing external endpoint...';
+          curl -f https://admin.koreankey.com/ || exit 1;
+          echo 'Deployment successful!'"

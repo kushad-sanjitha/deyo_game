@@ -1,0 +1,19 @@
+services:
+  # Main application service
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: deyo_admin
+    restart: unless-stopped
+    expose:
+      - "80"
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.http.routers.deyoadmin.rule=Host(`admin.koreankey.com`)'
+      - 'traefik.http.services.deyoadmin.loadbalancer.server.port=80'
+
+networks:
+  default:
+    name: traefik
+    external: true

@@ -1,0 +1,17 @@
+node_modules
+build
+
+# Firebase configuration
+firebase
+
+# Logs
+logs
+*.log
+
+# Environment files
+.env
+.env.*
+
+# Upload directories
+uploads
+uploads/*

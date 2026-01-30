@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+
+/* :root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+} */
+
+
+/* Full Dark Theme Drawer Overrides */
+:where(.dark-modal) .ant-drawer-content-wrapper {
+  background-color: #242A43 !important;
+  color: #ffffff;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+:where(.dark-modal) .ant-drawer-header {
+  background-color: #242A43 !important;
+  border-bottom: 1px solid #2c2f4a;
+  color: #ffffff;
+  padding: 20px;
+}
+
+:where(.dark-modal) .ant-drawer-title {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+:where(.dark-modal) .ant-drawer-close {
+  color: #999999;
+}
+
+:where(.dark-modal) .ant-form-item-label > label {
+  color: #ffffff !important;
+  font-weight: 500;
+}
+
+:where(.dark-modal) .ant-input-number,
+:where(.dark-modal) .ant-btn,
+:where(.dark-modal) .ant-upload {
+  background-color: #2c2f4a !important;
+  color: #ffffff !important;
+  border-color: #3c3f5a !important;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+:where(.dark-modal) .ant-upload {
+  background-color: transparent !important;
+}
+
+:where(.dark-modal) .ant-btn-primary {
+  background-color: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+:where(.dark-modal) .ant-drawer-body {
+  padding: 24px;
+}
+
+
+.ant-upload-list-picture-card .ant-upload-list-item {
+  width: 100% !important;
+}
+
+.custom-input .ant-input-number,
+.custom-input .ant-input-number-input {
+  width: 100% !important;
+  color: white !important;
+}
+
+/* Custom CSS to move description under the label */
+.custom-label .ant-form-item-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.ant-form-item .ant-form-item-extra {
+  margin-top: 8px; /* Adjust margin for spacing */
+  color: #fff; /* Change color if needed */
+  font-size: 12px; /* Adjust font size */
+}
+
+.custom-label .ant-form-item-control-wrapper {
+  margin-top: 6px; /* Ensure input and description are nicely spaced */
+}
+
+
+/* Webkit-based browsers */
+.custom-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: #242A43;
+  border-radius: 60px;
+}
+
+/* Firefox */
+.custom-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #242A43 transparent;
+  overflow-x: hidden;
+ overflow-y: scroll;
+}
+
+/* styles.css or scoped module */
+input::placeholder {
+  color: white !important;
+  opacity: 0.7;
+}
+

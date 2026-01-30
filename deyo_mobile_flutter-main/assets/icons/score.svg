@@ -1,0 +1,7 @@
+<svg width="62" height="24" viewBox="0 0 62 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" y="0.5" width="61" height="23" rx="7.5" fill="#003343"/>
+<rect x="0.5" y="0.5" width="61" height="23" rx="7.5" stroke="black"/>
+<g style="mix-blend-mode:soft-light">
+<path d="M1 8C1 3.58172 4.58172 0 9 0H53C57.4183 0 61 3.58172 61 8H1Z" fill="#D9D9D9" fill-opacity="0.5"/>
+</g>
+</svg>

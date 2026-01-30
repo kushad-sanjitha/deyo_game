@@ -1,0 +1,432 @@
+openapi: 3.0.0
+info:
+  title: Deyo App API V1
+  version: 1.0.0
+  description: API documentation for the Deyo App
+
+servers:
+  - url: https://api.deyoapp.com
+    description: Production server
+  - url: http://localhost:8000
+    description: Local development server
+
+paths:
+  /api/v1/auth/register:
+    post:
+      summary: Register a new user
+      description: Creates a new user account and returns a JWT token.
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - email
+                - password
+              properties:
+                name:
+                  type: string
+                  example: John Doe
+                email:
+                  type: string
+                  format: email
+                  example: johndoe@example.com
+                password:
+                  type: string
+                  format: password
+                  example: MySecureP@ssw0rd
+      responses:
+        '201':
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                    example: "eyJhbGciOiJIUzI1NiIsInR5cCI..."
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        example: "60d0fe4f5311236168a109ca"
+                      name:
+                        type: string
+                        example: "John Doe"
+                      email:
+                        type: string
+                        example: "johndoe@example.com"
+                  message:
+                    type: string
+                    example: "User registered successfully"
+        '400':
+          description: Bad request (User already exists or invalid input)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "User already exists"
+
+  /api/v1/auth/login:
+    post:
+      summary: Login a user
+      description: Authenticates a user and returns a JWT token.
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: johndoe@example.com
+                password:
+                  type: string
+                  format: password
+                  example: MySecureP@ssw0rd
+      responses:
+        '200':
+          description: User logged in successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                    example: "eyJhbGciOiJIUzI1NiIsInR5cCI..."
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        example: "60d0fe4f5311236168a109ca"
+                      name:
+                        type: string
+                        example: "John Doe"
+                      email:
+                        type: string
+                        example: "johndoe@example.com"
+                  message:
+                    type: string
+                    example: "User logged in successfully"
+        '400':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid credentials"
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Internal Server Error"
+
+  /api/v1/auth/profile:
+    get:
+      summary: Get logged-in user profile
+      description: Retrieves the profile details of the authenticated user.
+      operationId: getProfile
+      tags:
+        - Profile
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User profile fetched successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        example: "60d0fe4f5311236168a109ca"
+                      name:
+                        type: string
+                        example: "John Doe"
+                      currentLevel:
+                        type: integer
+                        example: 2
+                      currentScore:
+                        type: integer
+                        example: 150
+                      totalScore:
+                        type: integer
+                        example: 500
+                      completedRounds:
+                        type: integer
+                        example: 10
+                      lastUpdated:
+                        type: string
+                        format: date-time
+                        example: "2025-02-19T10:00:00Z"
+        '401':
+          description: Unauthorized - No token or invalid token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Access denied. No token provided."
+        '403':
+          description: Forbidden - Token expired or invalid
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid or expired token."
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "User not found"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Internal Server Error"
+
+    put:
+      summary: Update logged-in user profile
+      description: Updates the profile details of the authenticated user.
+      operationId: updateProfile
+      tags:
+        - Profile
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                currentLevel:
+                  type: integer
+                currentScore:
+                  type: integer
+                totalScore:
+                  type: integer
+                completedRounds:
+                  type: integer
+                profilePicture:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: User profile updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        example: "60d0fe4f5311236168a109ca"
+                      name:
+                        type: string
+                        example: "John Doe"
+                      currentLevel:
+                        type: integer
+                        example: 2
+                      currentScore:
+                        type: integer
+                        example: 150
+                      totalScore:
+                        type: integer
+                        example: 500
+                      completedRounds:
+                        type: integer
+                        example: 10
+                      profilePicture:
+                        type: string
+                        example: "/uploads/profilePic123.jpg"
+                      lastUpdated:
+                        type: string
+                        format: date-time
+                        example: "2025-02-19T10:00:00Z"
+                  message:
+                    type: string
+                    example: "User profile updated successfully"
+        '400':
+          description: Bad request (Invalid input)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid input"
+        '401':
+          description: Unauthorized - No token or invalid token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Access denied. No token provided."
+        '403':
+          description: Forbidden - Token expired or invalid
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Invalid or expired token."
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "User not found"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Internal Server Error"
+
+  /api/v1/{game}/level/{levelId}:
+    get:
+      summary: Fetch game level details
+      description: Retrieves the details of a specific game level.
+      operationId: getLevel
+      tags:
+        - Game Levels
+      parameters:
+        - name: game
+          in: path
+          required: true
+          description: The game name
+          schema:
+            type: string
+            example: "game1"
+        - name: levelId
+          in: path
+          required: true
+          description: The level ID
+          schema:
+            type: string
+            example: "60d0fe4f5311236168a109ca"
+      responses:
+        '200':
+          description: Game level fetched successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  level:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        example: "60d0fe4f5311236168a109ca"
+                      name:
+                        type: string
+                        example: "Level 1"
+                      description:
+                        type: string
+                        example: "Addition and subtraction of numbers"
+                      totalQuestions:
+                        type: integer
+                        example: 10
+                      timeLimit:
+                        type: integer
+                        example: 60
+                      scorePerQuestion:
+                        type: integer
+                        example: 10
+                      lastUpdated:
+                        type: string
+                        format: date-time
+                        example: "2025-02-19T10:00:00Z"
+        '404':
+          description: Game level not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Game level not found"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Internal Server Error"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "712747738854",
+    "project_id": "deyo-game",
+    "storage_bucket": "deyo-game.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:712747738854:android:8b8732c22464c7de773d27",
+        "android_client_info": {
+          "package_name": "com.korean.deyo_mobile"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "712747738854-33pdkp8s0q73oo0h5rfhtgi55m0i1i2o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.korean.deyo_mobile",
+            "certificate_hash": "4096a1683a7dfc3af7376c01644fdda8235ea56a"
+          }
+        },
+        {
+          "client_id": "712747738854-nl78h642lmus9q8rpc98o3ank34o27ev.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAKPfxqE0E2Yn2v3L7BQGpjJ-ZzojddpcQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "712747738854-nl78h642lmus9q8rpc98o3ank34o27ev.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "712747738854-vlpgog2ed0t35nere13mkhioo18j5ta9.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.deyoMobile"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

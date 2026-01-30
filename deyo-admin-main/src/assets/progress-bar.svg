@@ -1,0 +1,40 @@
+<svg width="171" height="14" viewBox="0 0 171 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-40" y="-40" width="251" height="94"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(20px);clip-path:url(#bgblur_0_2225_9219_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter0_i_2225_9219)" data-figma-bg-blur-radius="40">
+<rect width="171" height="14" rx="4" fill="white"/>
+</g>
+<g filter="url(#filter1_ii_2225_9219)">
+<rect x="1" y="1" width="16" height="12" rx="4" fill="url(#paint0_radial_2225_9219)"/>
+</g>
+<defs>
+<filter id="filter0_i_2225_9219" x="-40" y="-40" width="251" height="94" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_2225_9219"/>
+</filter>
+<clipPath id="bgblur_0_2225_9219_clip_path" transform="translate(40 40)"><rect width="171" height="14" rx="4"/>
+</clipPath><filter id="filter1_ii_2225_9219" x="1" y="1" width="16" height="12" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_2225_9219"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="-1"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="effect1_innerShadow_2225_9219" result="effect2_innerShadow_2225_9219"/>
+</filter>
+<radialGradient id="paint0_radial_2225_9219" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(7.24148 4.64096) scale(7.86284 6.1131)">
+<stop stop-color="#2DDCFF"/>
+<stop offset="1" stop-color="#00B7FF"/>
+</radialGradient>
+</defs>
+</svg>

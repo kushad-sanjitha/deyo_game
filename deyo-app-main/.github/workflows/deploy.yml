@@ -1,0 +1,63 @@
+# Deploy to Production Server
+
+name: Deploy to Production Server
+on:
+  push:
+    branches: [ "main" ]
+
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.ACTION_TOKEN }}
+          submodules: true
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Test Docker Build
+        run: |
+          docker build -t deyo-app-test .
+          echo "Docker build successful"
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+
+    env:
+      SSH_KEY: ${{secrets.SSH_KEY}}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.ACTION_TOKEN }}
+          submodules: true
+
+      - name: Setup SSH (Make Folder)
+        run: mkdir ~/.ssh
+      - name: Setup SSH (Load Key)
+        run: 'echo "$SSH_KEY" | fold -w 64 >> ~/.ssh/github-action'
+      - name: Setup SSH (Set Permissions)
+        run: chmod 400 ~/.ssh/github-action
+      - name: Setup SSH (Create Config File)
+        run: echo -e "Host kogo-server\n\tUser ${{secrets.USER}}\n\tHostname ${{secrets.HOST_NAME}}\n\tIdentityFile ~/.ssh/github-action\n\tStrictHostKeyChecking No" >> ~/.ssh/config
+      - name: Send Files
+        run: rsync -avz --exclude '.git' --exclude 'node_modules' . kogo-server:${{secrets.PROD_PATH}}/
+      - name: Build & Run Docker Container with Health Check
+        run: |
+          ssh kogo-server "cd ${{secrets.PROD_PATH}}; \
+          docker compose -f docker-compose.yml up -d --build && \
+          echo 'Waiting for container to start...' && \
+          sleep 60 && \
+          docker compose ps && \
+          echo 'Deployment completed successfully'"
